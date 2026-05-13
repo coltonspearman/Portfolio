@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Colton Spearman — Videographer & Photographer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #080808;
+    --white: #f5f2ee;
+    --cream: #e8e2d9;
+    --gold: #c9a96e;
+    --gold-dim: #8a6c42;
+    --gray: #aaa49c;
+    --dark-gray: #1a1a18;
+    --mid: #2e2d2b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  #cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  body:hover #cursor { opacity: 1; }
+  a:hover ~ #cursor, a:hover #cursor { width: 20px; height: 20px; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 52px;
+    mix-blend-mode: normal;
+    transition: background 0.4s ease, padding 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    padding: 18px 52px;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span {
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* Hero */
+  #hero {
+    position: relative;
+    height: 100vh; min-height: 700px;
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 52px 72px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--black);
+  }
+  .hero-bg.loaded { }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 60%, rgba(201,169,110,0.04) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 11vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.82em;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 14px; letter-spacing: 0.05em; color: var(--gray);
+    max-width: 420px; line-height: 1.8;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-cta {
+    margin-top: 40px;
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 36px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover { background: #dbbf86; transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--white);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(201,169,110,0.05); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute; right: 52px; bottom: 72px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeIn 1s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gray);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.3)} }
+
+  /* Marquee strip */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-flex; gap: 0;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px; letter-spacing: 0.15em;
+    color: var(--black);
+    padding: 0 32px;
+  }
+  .marquee-dot { color: rgba(0,0,0,0.35); }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* Sections */
+  section { padding: 100px 52px; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 72px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* About */
+  #about {
+    display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center;
+    max-width: 800px; margin: 0 auto;
+  }
+  .about-text { padding-left: 0; }
+  .about-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 300; line-height: 1.75;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+  .about-body {
+    font-size: 14px; line-height: 1.9; color: var(--gray);
+    margin-bottom: 40px;
+  }
+  .stats-row {
+    display: flex; gap: 40px; margin-bottom: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 32px;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .skill-tag {
+    padding: 6px 16px;
+    border: 1px solid rgba(201,169,110,0.3);
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray);
+    transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  }
+  .skill-tag:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.05); }
+
+  /* Photography Gallery */
+  #photography { background: var(--dark-gray); padding: 100px 0; }
+  .gallery-header { padding: 0 52px 52px; }
+  .gallery-tabs {
+    display: flex; gap: 0; margin-top: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tab-btn {
+    padding: 12px 28px;
+    background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray); cursor: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-btn:hover { color: var(--white); }
+
+  .gallery-grid { display: none; padding: 0 52px; }
+  .gallery-grid.active { display: grid; }
+  .gallery-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .gallery-grid.cols-masonry {
+    columns: 3; column-gap: 6px;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden;
+    cursor: none; break-inside: avoid; margin-bottom: 6px;
+  }
+  .gallery-grid.cols-3 .gallery-item { aspect-ratio: 4/3; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.4s ease;
+    display: flex; align-items: flex-end; padding: 20px;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-overlay span {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* Lightbox */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(8,8,8,0.96);
+    display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 85vw; max-height: 85vh; object-fit: contain;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  }
+  #lightbox-close {
+    position: absolute; top: 32px; right: 40px;
+    background: none; border: none; color: var(--white);
+    font-size: 32px; cursor: none; transition: color 0.3s; line-height:1;
+  }
+  #lightbox-close:hover { color: var(--gold); }
+  #lightbox-prev, #lightbox-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--white);
+    font-size: 28px; cursor: none; padding: 20px;
+    transition: color 0.3s ease;
+  }
+  #lightbox-prev { left: 20px; }
+  #lightbox-next { right: 20px; }
+  #lightbox-prev:hover, #lightbox-next:hover { color: var(--gold); }
+
+  /* Video Reel */
+  #video { background: var(--black); }
+  .video-header { max-width: 600px; margin-bottom: 64px; }
+  .video-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .video-item {
+    position: relative;
+  }
+  .video-item.featured {
+    grid-column: 1 / -1;
+  }
+  .video-embed {
+    position: relative; padding-bottom: 56.25%; height: 0;
+    overflow: hidden; background: var(--dark-gray);
+  }
+  .video-embed iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%; border: 0;
+  }
+  .video-label {
+    padding: 16px 0 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; color: var(--white);
+  }
+  .video-meta { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dim); }
+
+  /* Experience */
+  #experience { background: var(--dark-gray); }
+  .exp-container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1400px; margin: 0 auto; }
+  .exp-list { }
+  .exp-item {
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: grid; grid-template-columns: auto 1fr; gap: 28px;
+    align-items: start;
+    transition: opacity 0.3s ease;
+  }
+  .exp-item:hover { opacity: 1 !important; }
+  .exp-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); margin-top: 6px; flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(201,169,110,0.15);
+  }
+  .exp-date { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 6px; }
+  .exp-company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 0.06em; color: var(--white); margin-bottom: 4px;
+  }
+  .exp-role { font-size: 13px; color: var(--gray); letter-spacing: 0.05em; margin-bottom: 16px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 13px; color: var(--gray); line-height: 1.8; padding-left: 16px; position: relative;
+  }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold-dim); }
+
+  .exp-aside { }
+  .edu-block {
+    padding: 36px;
+    background: rgba(201,169,110,0.04);
+    border: 1px solid rgba(201,169,110,0.12);
+    margin-bottom: 32px;
+  }
+  .edu-block-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .edu-block-school {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 0.05em; color: var(--white); line-height: 1.1; margin-bottom: 8px;
+  }
+  .edu-block-program { font-size: 14px; color: var(--gray); }
+  .edu-block-year { font-size: 11px; letter-spacing: 0.15em; color: var(--gold-dim); margin-top: 8px; }
+  .contact-aside {
+    padding: 36px;
+    background: var(--gold);
+    margin-top: 32px;
+  }
+  .contact-aside-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 16px; }
+  .contact-aside-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--black); margin-bottom: 24px;
+  }
+  .contact-aside a {
+    display: block; text-decoration: none;
+    font-size: 13px; color: var(--black); line-height: 2.2; letter-spacing: 0.05em;
+    opacity: 0.75; transition: opacity 0.2s;
+  }
+  .contact-aside a:hover { opacity: 1; text-decoration: underline; }
+
+  /* Contact */
+  #contact { text-align: center; padding: 120px 52px; }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 120px);
+    letter-spacing: 0.04em; color: var(--white);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .contact-title em { color: var(--gold); font-style: normal; }
+  .contact-sub {
+    font-size: 15px; color: var(--gray); line-height: 1.8;
+    max-width: 480px; margin: 0 auto 48px;
+  }
+  .contact-links {
+    display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  }
+
+  /* Footer */
+  footer {
+    padding: 32px 52px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 0.1em; color: var(--gray);
+  }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.1em; }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 22px 28px; }
+    nav.scrolled { padding: 16px 28px; }
+    .nav-links { gap: 20px; }
+    #hero, section { padding-left: 28px; padding-right: 28px; }
+    #about { grid-template-columns: 1fr; gap: 40px; }
+    .about-text { padding-left: 0; }
+    .gallery-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    .gallery-grid.cols-masonry { columns: 2; }
+    .video-grid { grid-template-columns: 1fr; }
+    .exp-container { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid.cols-3 { grid-template-columns: 1fr; }
+    .gallery-grid.cols-masonry { columns: 1; }
+    .hero-scroll { display: none; }
+    .contact-links { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">CS <span>/</span> FILM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#photography">Photography</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Videographer &amp; Photographer — Toledo, OH</p>
+    <h1 class="hero-name">Colton<br><em>Spearman</em></h1>
+    <p class="hero-sub">7+ years crafting cinematic stories — from sports floors to corporate stages, news desks to brand campaigns.</p>
+    <div class="hero-cta">
+      <a href="#photography" class="btn-primary">View Work</a>
+      <a href="#video" class="btn-ghost">Watch Reel</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Photography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Videography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Motion Graphics</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Color Grading</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Social Content</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Brand Storytelling</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Lighting & Framing</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Post-Production</span><span class="marquee-item marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Photography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Videography</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Motion Graphics</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Color Grading</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Social Content</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Brand Storytelling</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Lighting & Framing</span><span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Post-Production</span><span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- About -->
+<section>
+  <div id="about">
+    <div class="about-text">
+      <p class="section-label reveal">About</p>
+      <h2 class="section-title reveal reveal-delay-1">Telling stories <em>frame</em> by frame</h2>
+      <p class="about-desc reveal reveal-delay-2">
+        Sr. Videographer with a strong eye behind the camera and a gift for crafting visually compelling narratives.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        As Sr. Videographer at Owens Corning — a Fortune 500 company — Colton brings both editorial instinct and corporate polish to every project. Skilled in advanced lighting, intuitive framing, and end-to-end post-production, he produces cinematic content that aligns with brand vision and genuinely moves audiences.
+      </p>
+      <div class="stats-row reveal reveal-delay-3">
+        <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Years Experience</div></div>
+        <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Frames Shot</div></div>
+      </div>
+      <div class="skills-list reveal reveal-delay-3">
+        <span class="skill-tag">Adobe Creative Cloud</span>
+        <span class="skill-tag">Motion Graphics</span>
+        <span class="skill-tag">Storytelling</span>
+        <span class="skill-tag">Camera Work</span>
+        <span class="skill-tag">Lighting</span>
+        <span class="skill-tag">Color Correction</span>
+        <span class="skill-tag">Collaboration</span>
+        <span class="skill-tag">Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Photography -->
+<section id="photography">
+  <div class="gallery-header">
+    <p class="section-label reveal">Photography</p>
+    <h2 class="section-title reveal reveal-delay-1">Through the <em>lens</em></h2>
+    <div class="gallery-tabs reveal reveal-delay-2">
+      <button class="tab-btn active" data-tab="sports">Sports</button>
+      <button class="tab-btn" data-tab="people">People</button>
+      <button class="tab-btn" data-tab="scenes">Scenes</button>
+    </div>
+  </div>
+
+  <!-- Sports -->
+  <div class="gallery-grid cols-3 active" id="tab-sports">
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/616627df4536f3a1ccb0411f_A17I0724.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/616627df4536f3a1ccb0411f_A17I0724.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2904f3feafc40350df8_IMG_2462.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2904f3feafc40350df8_IMG_2462.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28d33823b741da7a1a2_IMG_2478.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28d33823b741da7a1a2_IMG_2478.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28c1077cd0151714130_IMG_2528.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28c1077cd0151714130_IMG_2528.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6167069ab7779272c0e0fa38_CE7T0382.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6167069ab7779272c0e0fa38_CE7T0382.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2921cb184690c800685_A17I0880.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2921cb184690c800685_A17I0880.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2861077cdb7d871412d_A17I0234.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2861077cdb7d871412d_A17I0234.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28a08e2007ba125ecc1_IMG_2473.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28a08e2007ba125ecc1_IMG_2473.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28c69551ed7cf7c79c9_IMG_2480.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28c69551ed7cf7c79c9_IMG_2480.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d288e3e5537f4263a4d2_A17I0745.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d288e3e5537f4263a4d2_A17I0745.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d288f0705efebd62e748_A17I0418.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d288f0705efebd62e748_A17I0418.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d284ffaad905167f98aa_A17I0898.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d284ffaad905167f98aa_A17I0898.jpg" alt="Sports" loading="lazy"/><div class="gallery-item-overlay"><span>Sports</span></div></div>
+  </div>
+
+  <!-- People -->
+  <div class="gallery-grid cols-masonry" id="tab-people">
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/616627d7590de2af5b6acf81_Spearman_Final.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/616627d7590de2af5b6acf81_Spearman_Final.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6180248084dd6e2b8a3851f2_A17I6189_1.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6180248084dd6e2b8a3851f2_A17I6189_1.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61830dfb5326c346e6f3f0ef_CE7T0098.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61830dfb5326c346e6f3f0ef_CE7T0098.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61831dc62e63b0e09ce74a6e_CE7T0346.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61831dc62e63b0e09ce74a6e_CE7T0346.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28ecc48a80ad161cb8e_IMG_2664.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28ecc48a80ad161cb8e_IMG_2664.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662882e17ad1c2f0bee168_preston2.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662882e17ad1c2f0bee168_preston2.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182e089b1831c162fa0b545_CE7T0254.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182e089b1831c162fa0b545_CE7T0254.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182ce8c48c6d260909e2034_CE7T9904.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182ce8c48c6d260909e2034_CE7T9904.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2944e09f379fafbed16_IMG_2378.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2944e09f379fafbed16_IMG_2378.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182c89c4dfdc416efcf9db7_CE7T9134.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182c89c4dfdc416efcf9db7_CE7T9134.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182d5c95d2debb526d66295_A17I6072_1.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182d5c95d2debb526d66295_A17I6072_1.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6183097f024ad6f12cc84db5_CE7T8909.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6183097f024ad6f12cc84db5_CE7T8909.jpg" alt="People" loading="lazy"/><div class="gallery-item-overlay"><span>Portrait</span></div></div>
+  </div>
+
+  <!-- Scenes -->
+  <div class="gallery-grid cols-3" id="tab-scenes">
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d293e3e553be3d63a4d8_IMG_1663.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d293e3e553be3d63a4d8_IMG_1663.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a051cacc65d40fd837d_CE7T0081.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a051cacc65d40fd837d_CE7T0081.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2914e09f32e19fbed0f_IMG_2679.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d2914e09f32e19fbed0f_IMG_2679.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a0e099d0f83eb6f9215_snow-McFall-Center.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a0e099d0f83eb6f9215_snow-McFall-Center.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a0b74a84dcdd2c8d559_CE7T3421.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/61662a0b74a84dcdd2c8d559_CE7T3421.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28e1077cd75ff714132_IMG_2675.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6165d28e1077cd75ff714132_IMG_2675.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/64e2c78f1cac081b69df1c2d_bgsu%20arch.JPG"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/64e2c78f1cac081b69df1c2d_bgsu%20arch.JPG" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182cc423d9fd684f9d8b04a_CE7T3358.jpg"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/6182cc423d9fd684f9d8b04a_CE7T3358.jpg" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+    <div class="gallery-item" data-src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/64e2c87030257b8c87445483_IMG_2665.JPG"><img src="https://cdn.prod.website-files.com/61646f7226c2982f134aef16/64e2c87030257b8c87445483_IMG_2665.JPG" alt="Scenes" loading="lazy"/><div class="gallery-item-overlay"><span>Scene</span></div></div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close">&#215;</button>
+  <button id="lightbox-prev">&#8592;</button>
+  <img id="lightbox-img" src="" alt="" />
+  <button id="lightbox-next">&#8594;</button>
+</div>
+
+<!-- Video Reel -->
+<section id="video">
+  <div class="video-header">
+    <p class="section-label reveal">Video</p>
+    <h2 class="section-title reveal reveal-delay-1">The <em>reel</em> deal</h2>
+  </div>
+  <div class="video-grid">
+    <div class="video-item featured reveal">
+      <div class="video-embed">
+        <iframe src="https://player.vimeo.com/video/671772904?color=c9a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="video-label">2026 Reel</div>
+      <div class="video-meta">Featured Work</div>
+    </div>
+    <div class="video-item reveal">
+      <div class="video-embed">
+        <iframe src="https://player.vimeo.com/video/1185212121?color=c9a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="video-label">CEE Meeting Welcome Video</div>
+      <div class="video-meta">Owens Corning · 2026</div>
+    </div>
+    <div class="video-item reveal reveal-delay-1">
+      <div class="video-embed">
+        <iframe src="https://player.vimeo.com/video/1189843083?color=c9a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="video-label">Professional Development</div>
+      <div class="video-meta">Social Post · Owens Corning</div>
+    </div>
+    <div class="video-item reveal">
+      <div class="video-embed">
+        <iframe src="https://player.vimeo.com/video/1189846905?color=c9a96e&title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+      </div>
+      <div class="video-label">Aspen Insulation</div>
+      <div class="video-meta">Brand Film · Owens Corning</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact CTA -->
+<section id="contact">
+  <p class="section-label" style="justify-content: center;">Let's Work Together</p>
+  <h2 class="contact-title">LET'S <em>CREATE</em><br>SOMETHING</h2>
+  <p class="contact-sub">Available for freelance projects, brand films, event coverage, and social content creation.</p>
+  <div class="contact-links">
+    <a href="mailto:colton.spearman@gmail.com" class="btn-primary">Send an Email</a>
+    <a href="https://colton-spearman-photo.webflow.io" target="_blank" class="btn-ghost">Full Portfolio ↗</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">CS / FILM</div>
+  <div class="footer-copy">© 2026 Colton Spearman · All rights reserved</div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx+'px';
+    cursorRing.style.top = ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a, button, .gallery-item, .tab-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; cursorRing.style.transform = 'translate(-50%,-50%) scale(1.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursorRing.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hero bg transition
+  setTimeout(() => document.getElementById('heroBg').classList.add('loaded'), 100);
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.gallery-grid').forEach(g => g.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  let galleryItems = [], lbIdx = 0;
+
+  function openLightbox(items, idx) {
+    galleryItems = items;
+    lbIdx = idx;
+    lbImg.src = galleryItems[lbIdx].dataset.src;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function prevImg() { lbIdx = (lbIdx - 1 + galleryItems.length) % galleryItems.length; lbImg.src = galleryItems[lbIdx].dataset.src; }
+  function nextImg() { lbIdx = (lbIdx + 1) % galleryItems.length; lbImg.src = galleryItems[lbIdx].dataset.src; }
+
+  document.querySelectorAll('.gallery-grid').forEach(grid => {
+    const items = Array.from(grid.querySelectorAll('.gallery-item'));
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => openLightbox(items, i));
+    });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-prev').addEventListener('click', prevImg);
+  document.getElementById('lightbox-next').addEventListener('click', nextImg);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') prevImg();
+    if (e.key === 'ArrowRight') nextImg();
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
